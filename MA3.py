@@ -61,11 +61,17 @@ def sphere_volume_parallel1(n,d,np=10):
     return medel_res
 
 #Ex4: parallel code - parallelize actual computations by splitting data
-#def sphere_volume_parallel2(n,d,np=10):
+def sphere_volume_parallel2(n,d,np=10):
     #n is the number of points
     # d is the number of dimensions of the sphere
     #np is the number of processes
-    return 
+    delar=n//np
+    with future.ProcessPoolExecutor() as ex:
+        list_n=[delar]*np
+        list_d=[d]*np
+        resultat=list(ex.map(sphere_volume,list_n,list_d))
+        medel_res=sum(resultat)/len(resultat)
+    return medel_res
     
 def main():
     #Ex1
@@ -97,7 +103,7 @@ def main():
     print(f"Ex3: Sequential time of {d} and {n}: {stop-start}")
     print("What is parallel time?")
     start1=pc()
-    sphere_volume_parallel1(100000,11)
+    sphere_volume_parallel1(n,d)
     stop1=pc()
     print(f"parallel time is {stop1-start1}")
     
@@ -106,10 +112,17 @@ def main():
     n = 1000000
     d = 11
     start = pc()
-    sphere_volume(n,d)
+    a=sphere_volume(n,d)
     stop = pc()
+    print(a)
     print(f"Ex4: Sequential time of {d} and {n}: {stop-start}")
     print("What is parallel time?")
+    start2=pc()
+    sphere_volume_parallel2(n,d)
+    stop2=pc()
+    print(f"parallel time is {stop2-start2}")
+    
+    
 
     
     
